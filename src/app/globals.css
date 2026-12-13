@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAF7F5;
+  --foreground: #423131;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Blog: heading scroll offset (clears fixed navbar) ─────── */
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* ── Blog: rehype-pretty-code token styles ─────────────────── */
+[data-rehype-pretty-code-fragment] code {
+  display: grid;
+}
+
+[data-rehype-pretty-code-fragment] .line {
+  padding-inline: 1rem;
+  border-left: 2px solid transparent;
+}
+
+[data-rehype-pretty-code-fragment] .line--highlighted {
+  background-color: rgba(100, 220, 255, 0.07);
+  border-left-color: #22d3ee;
+}
+
+[data-rehype-pretty-code-fragment] .word--highlighted {
+  background-color: rgba(100, 220, 255, 0.15);
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.2rem;
+}
+
+/* ── Animation performance: GPU compositor promotion ──────── */
+/*
+ * Continuously running Tailwind animations (animate-ping on the WhatsApp
+ * pulse ring, animate-pulse on the floating CTA dot, animate-spin on
+ * form loading spinner) can trigger main-thread repaints on every frame.
+ * will-change promotes the element to its own compositor layer so the GPU
+ * handles the animation without involving the main thread.
+ */
+.animate-ping,
+.animate-pulse,
+.animate-spin {
+  will-change: transform, opacity;
+}
+
+/* ── Reduced-motion accessibility ─────────────────────────── */
+/*
+ * Lighthouse Best Practices + WCAG 2.1 AA: respect the user's OS-level
+ * "reduce motion" preference. Pausing decorative animations has no impact
+ * on functionality and prevents vestibular/seizure issues.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping,
+  .animate-pulse,
+  .animate-spin {
+    animation-play-state: paused;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
